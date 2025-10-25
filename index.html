@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToolsHub - All-in-One Utility Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --warning: #f8961e;
+            --gray: #6c757d;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7ff;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 10px;
+            border-radius: var(--border-radius);
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: var(--gray);
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            box-shadow: var(--box-shadow);
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        /* Tools Grid */
+        .tools-section {
+            padding: 2rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--secondary);
+            font-size: 2rem;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 3rem;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .tool-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .tool-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .tool-card p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Tool Content Area */
+        .tool-content {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+            min-height: 400px;
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .tool-header h2 {
+            color: var(--secondary);
+        }
+
+        .tool-body {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        .result {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--primary);
+        }
+
+        .result h3 {
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .tools-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .tool-body {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Hidden class for toggling */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-tools"></i>
+                    <span>ToolsHub</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#tools">All Tools</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>All-in-One Utility Tools</h1>
+            <p>Free online tools for developers, students, and professionals. Calculate, convert, encode, and more with our easy-to-use tools.</p>
+            <div class="search-box">
+                <input type="text" placeholder="Search for a tool...">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section class="tools-section" id="tools">
+        <div class="container">
+            <h2 class="section-title">Popular Tools</h2>
+            <div class="tools-grid">
+                <!-- Tool Cards -->
+                <div class="tool-card" data-tool="age-calculator">
+                    <div class="tool-icon">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <h3>Age Calculator</h3>
+                    <p>Calculate your exact age in years, months, and days.</p>
+                </div>
+
+                <div class="tool-card" data-tool="date-converter">
+                    <div class="tool-icon">
+                        <i class="far fa-calendar-alt"></i>
+                    </div>
+                    <h3>Date Converter</h3>
+                    <p>Convert dates between different formats and calendars.</p>
+                </div>
+
+                <div class="tool-card" data-tool="barcode-generator">
+                    <div class="tool-icon">
+                        <i class="fas fa-barcode"></i>
+                    </div>
+                    <h3>Barcode Generator</h3>
+                    <p>Generate barcodes in various formats from text input.</p>
+                </div>
+
+                <div class="tool-card" data-tool="base64-converter">
+                    <div class="tool-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Base64 Converter</h3>
+                    <p>Encode and decode text or files to/from Base64 format.</p>
+                </div>
+
+                <div class="tool-card" data-tool="calculator">
+                    <div class="tool-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Basic Calculator</h3>
+                    <p>Perform basic arithmetic operations with ease.</p>
+                </div>
+
+                <div class="tool-card" data-tool="binary-converter">
+                    <div class="tool-icon">
+                        <i class="fas fa-digital-tachograph"></i>
+                    </div>
+                    <h3>Binary Converter</h3>
+                    <p>Convert between binary, decimal, and other number systems.</p>
+                </div>
+
+                <div class="tool-card" data-tool="github-converter">
+                    <div class="tool-icon">
+                        <i class="fab fa-github"></i>
+                    </div>
+                    <h3>GitHub to JSDelivr</h3>
+                    <p>Convert GitHub URLs to JSDelivr CDN links.</p>
+                </div>
+
+                <div class="tool-card" data-tool="password-generator">
+                    <div class="tool-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <h3>Password Generator</h3>
+                    <p>Create strong, secure passwords with custom options.</p>
+                </div>
+            </div>
+
+            <!-- Tool Content Area -->
+            <div class="tool-content" id="tool-content">
+                <!-- Age Calculator Tool -->
+                <div id="age-calculator" class="tool">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <i class="fas fa-birthday-cake"></i>
+                        </div>
+                        <h2>Age Calculator</h2>
+                    </div>
+                    <div class="tool-body">
+                        <div class="input-group">
+                            <label for="birth-date">Enter your birth date:</label>
+                            <input type="date" id="birth-date" value="1990-01-01">
+                        </div>
+                        <div class="input-group">
+                            <label for="age-date">Age at this date (optional):</label>
+                            <input type="date" id="age-date">
+                        </div>
+                        <button class="btn btn-block" id="calculate-age">
+                            <i class="fas fa-calculator"></i> Calculate Age
+                        </button>
+                        <div class="result" id="age-result">
+                            <h3>Your Age:</h3>
+                            <p>Select your birth date and click calculate to see your age.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Date Converter Tool -->
+                <div id="date-converter" class="tool hidden">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <i class="far fa-calendar-alt"></i>
+                        </div>
+                        <h2>Date Converter</h2>
+                    </div>
+                    <div class="tool-body">
+                        <div class="input-group">
+                            <label for="date-input">Enter Date:</label>
+                            <input type="date" id="date-input" value="2023-01-01">
+                        </div>
+                        <div class="input-group">
+                            <label for="date-format">Convert to Format:</label>
+                            <select id="date-format">
+                                <option value="mm/dd/yyyy">MM/DD/YYYY</option>
+                                <option value="dd/mm/yyyy">DD/MM/YYYY</option>
+                                <option value="yyyy-mm-dd">YYYY-MM-DD</option>
+                                <option value="month dd, yyyy">Month DD, YYYY</option>
+                                <option value="dd month yyyy">DD Month YYYY</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-block" id="convert-date">
+                            <i class="fas fa-sync-alt"></i> Convert Date
+                        </button>
+                        <div class="result" id="date-result">
+                            <h3>Converted Date:</h3>
+                            <p>Select a date and format to see the conversion.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barcode Generator Tool -->
+                <div id="barcode-generator" class="tool hidden">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <i class="fas fa-barcode"></i>
+                        </div>
+                        <h2>Barcode Generator</h2>
+                    </div>
+                    <div class="tool-body">
+                        <div class="input-group">
+                            <label for="barcode-text">Enter text to encode:</label>
+                            <input type="text" id="barcode-text" placeholder="Enter text for barcode">
+                        </div>
+                        <div class="input-group">
+                            <label for="barcode-format">Barcode Format:</label>
+                            <select id="barcode-format">
+                                <option value="CODE128">CODE128</option>
+                                <option value="CODE39">CODE39</option>
+                                <option value="EAN13">EAN13</option>
+                                <option value="UPC">UPC</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-block" id="generate-barcode">
+                            <i class="fas fa-barcode"></i> Generate Barcode
+                        </button>
+                        <div class="result" id="barcode-result">
+                            <h3>Generated Barcode:</h3>
+                            <p>Enter text and select format to generate barcode.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Base64 Converter Tool -->
+                <div id="base64-converter" class="tool hidden">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h2>Base64 Converter</h2>
+                    </div>
+                    <div class="tool-body">
+                        <div class="input-group">
+                            <label for="base64-action">Action:</label>
+                            <select id="base64-action">
+                                <option value="encode">Encode to Base64</option>
+                                <option value="decode">Decode from Base64</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="base64-input">Input Text:</label>
+                            <textarea id="base64-input" rows="4" placeholder="Enter text to encode or decode"></textarea>
+                        </div>
+                        <button class="btn btn-block" id="convert-base64">
+                            <i class="fas fa-exchange-alt"></i> Convert
+                        </button>
+                        <div class="result" id="base64-result">
+                            <h3>Result:</h3>
+                            <p>Enter text and select action to encode/decode.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Basic Calculator Tool -->
+                <div id="calculator" class="tool hidden">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h2>Basic Calculator</h2>
+                    </div>
+                    <div class="tool-body">
+                        <div class="input-group">
+                            <label for="calc-expression">Enter Expression:</label>
+                            <input type="text" id="calc-expression" placeholder="e.g., 15 + 27, 45 / 9, 12 * 7">
+                        </div>
+                        <button class="btn btn-block" id="calculate">
+                            <i class="fas fa-equals"></i> Calculate
+                        </button>
+                        <div class="result" id="calc-result">
+                            <h3>Result:</h3>
+                            <p>Enter a mathematical expression to calculate.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Binary Converter Tool -->
+                <div id="binary-converter" class="tool hidden">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <i class="fas fa-digital-tachograph"></i>
+                        </div>
+                        <h2>Binary Converter</h2>
+                    </div>
+                    <div class="tool-body">
+                        <div class="input-group">
+                            <label for="conversion-type">Conversion Type:</label>
+                            <select id="conversion-type">
+                                <option value="decimal-to-binary">Decimal to Binary</option>
+                                <option value="binary-to-decimal">Binary to Decimal</option>
+                                <option value="decimal-to-hex">Decimal to Hexadecimal</option>
+                                <option value="hex-to-decimal">Hexadecimal to Decimal</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="number-input">Enter Number:</label>
+                            <input type="text" id="number-input" placeholder="Enter number to convert">
+                        </div>
+                        <button class="btn btn-block" id="convert-number">
+                            <i class="fas fa-exchange-alt"></i> Convert
+                        </button>
+                        <div class="result" id="number-result">
+                            <h3>Result:</h3>
+                            <p>Select conversion type and enter number to convert.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GitHub to JSDelivr Converter Tool -->
+                <div id="github-converter" class="tool hidden">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <i class="fab fa-github"></i>
+                        </div>
+                        <h2>GitHub to JSDelivr Converter</h2>
+                    </div>
+                    <div class="tool-body">
+                        <div class="input-group">
+                            <label for="github-url">GitHub URL:</label>
+                            <input type="text" id="github-url" placeholder="https://github.com/user/repo/blob/branch/file.js">
+                        </div>
+                        <button class="btn btn-block" id="convert-github">
+                            <i class="fas fa-exchange-alt"></i> Convert to JSDelivr
+                        </button>
+                        <div class="result" id="github-result">
+                            <h3>JSDelivr URL:</h3>
+                            <p>Enter a GitHub file URL to convert to JSDelivr CDN link.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Password Generator Tool -->
+                <div id="password-generator" class="tool hidden">
+                    <div class="tool-header">
+                        <div class="tool-icon">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <h2>Password Generator</h2>
+                    </div>
+                    <div class="tool-body">
+                        <div class="input-group">
+                            <label for="password-length">Password Length:</label>
+                            <input type="range" id="password-length" min="6" max="32" value="12">
+                            <span id="length-value">12</span>
+                        </div>
+                        <div class="input-group">
+                            <label>
+                                <input type="checkbox" id="uppercase" checked> Include Uppercase Letters
+                            </label>
+                            <label>
+                                <input type="checkbox" id="lowercase" checked> Include Lowercase Letters
+                            </label>
+                            <label>
+                                <input type="checkbox" id="numbers" checked> Include Numbers
+                            </label>
+                            <label>
+                                <input type="checkbox" id="symbols"> Include Symbols
+                            </label>
+                        </div>
+                        <button class="btn btn-block" id="generate-password">
+                            <i class="fas fa-key"></i> Generate Password
+                        </button>
+                        <div class="result" id="password-result">
+                            <h3>Generated Password:</h3>
+                            <p>Configure options and click generate to create a password.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ToolsHub</h3>
+                    <p>Your one-stop destination for free online tools. We provide utilities for developers, students, and professionals.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Popular Tools</h3>
+                    <ul>
+                        <li><a href="#">Age Calculator</a></li>
+                        <li><a href="#">Date Converter</a></li>
+                        <li><a href="#">Barcode Generator</a></li>
+                        <li><a href="#">Base64 Converter</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Developer Tools</h3>
+                    <ul>
+                        <li><a href="#">Binary Converter</a></li>
+                        <li><a href="#">GitHub to JSDelivr</a></li>
+                        <li><a href="#">JSON Formatter</a></li>
+                        <li><a href="#">HTML Escape</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Feedback</a></li>
+                        <li><a href="#">API Documentation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 ToolsHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tool selection functionality
+        document.querySelectorAll('.tool-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const toolId = card.getAttribute('data-tool');
+                showTool(toolId);
+            });
+        });
+
+        function showTool(toolId) {
+            // Hide all tools
+            document.querySelectorAll('.tool').forEach(tool => {
+                tool.classList.add('hidden');
+            });
+            
+            // Show selected tool
+            document.getElementById(toolId).classList.remove('hidden');
+            
+            // Scroll to tool content
+            document.getElementById('tool-content').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Age Calculator
+        document.getElementById('calculate-age').addEventListener('click', () => {
+            const birthDate = new Date(document.getElementById('birth-date').value);
+            const ageDate = document.getElementById('age-date').value 
+                ? new Date(document.getElementById('age-date').value) 
+                : new Date();
+            
+            if (isNaN(birthDate.getTime())) {
+                document.getElementById('age-result').innerHTML = '<h3>Error:</h3><p>Please enter a valid birth date.</p>';
+                return;
+            }
+            
+            let years = ageDate.getFullYear() - birthDate.getFullYear();
+            let months = ageDate.getMonth() - birthDate.getMonth();
+            let days = ageDate.getDate() - birthDate.getDate();
+            
+            if (days < 0) {
+                months--;
+                // Get the last day of the previous month
+                const lastDayOfMonth = new Date(ageDate.getFullYear(), ageDate.getMonth(), 0).getDate();
+                days += lastDayOfMonth;
+            }
+            
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+            
+            document.getElementById('age-result').innerHTML = `
+                <h3>Your Age:</h3>
+                <p>${years} years, ${months} months, and ${days} days</p>
+                <p>Or ${Math.floor((ageDate - birthDate) / (1000 * 60 * 60 * 24))} total days</p>
+            `;
+        });
+
+        // Date Converter
+        document.getElementById('convert-date').addEventListener('click', () => {
+            const dateInput = new Date(document.getElementById('date-input').value);
+            const format = document.getElementById('date-format').value;
+            
+            if (isNaN(dateInput.getTime())) {
+                document.getElementById('date-result').innerHTML = '<h3>Error:</h3><p>Please enter a valid date.</p>';
+                return;
+            }
+            
+            let formattedDate = '';
+            const monthNames = ["January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"];
+            
+            switch(format) {
+                case 'mm/dd/yyyy':
+                    formattedDate = `${(dateInput.getMonth()+1).toString().padStart(2, '0')}/${dateInput.getDate().toString().padStart(2, '0')}/${dateInput.getFullYear()}`;
+                    break;
+                case 'dd/mm/yyyy':
+                    formattedDate = `${dateInput.getDate().toString().padStart(2, '0')}/${(dateInput.getMonth()+1).toString().padStart(2, '0')}/${dateInput.getFullYear()}`;
+                    break;
+                case 'yyyy-mm-dd':
+                    formattedDate = `${dateInput.getFullYear()}-${(dateInput.getMonth()+1).toString().padStart(2, '0')}-${dateInput.getDate().toString().padStart(2, '0')}`;
+                    break;
+                case 'month dd, yyyy':
+                    formattedDate = `${monthNames[dateInput.getMonth()]} ${dateInput.getDate()}, ${dateInput.getFullYear()}`;
+                    break;
+                case 'dd month yyyy':
+                    formattedDate = `${dateInput.getDate()} ${monthNames[dateInput.getMonth()]} ${dateInput.getFullYear()}`;
+                    break;
+            }
+            
+            document.getElementById('date-result').innerHTML = `
+                <h3>Converted Date:</h3>
+                <p>${formattedDate}</p>
+            `;
+        });
+
+        // Barcode Generator (simulated)
+        document.getElementById('generate-barcode').addEventListener('click', () => {
+            const text = document.getElementById('barcode-text').value;
+            const format = document.getElementById('barcode-format').value;
+            
+            if (!text) {
+                document.getElementById('barcode-result').innerHTML = '<h3>Error:</h3><p>Please enter text to encode.</p>';
+                return;
+            }
+            
+            // In a real implementation, this would generate an actual barcode
+            document.getElementById('barcode-result').innerHTML = `
+                <h3>Generated Barcode (${format}):</h3>
+                <p>Text: "${text}"</p>
+                <div style="background:#f0f0f0; padding:20px; text-align:center; font-family:monospace; letter-spacing:5px;">
+                    ||| ${text.split('').join(' ')} |||
+                </div>
+                <p style="margin-top:10px;"><small>Note: This is a simulated barcode. In a real implementation, an actual barcode image would be generated.</small></p>
+            `;
+        });
+
+        // Base64 Converter
+        document.getElementById('convert-base64').addEventListener('click', () => {
+            const action = document.getElementById('base64-action').value;
+            const input = document.getElementById('base64-input').value;
+            
+            if (!input) {
+                document.getElementById('base64-result').innerHTML = '<h3>Error:</h3><p>Please enter text to convert.</p>';
+                return;
+            }
+            
+            let result = '';
+            try {
+                if (action === 'encode') {
+                    result = btoa(unescape(encodeURIComponent(input)));
+                } else {
+                    result = decodeURIComponent(escape(atob(input)));
+                }
+                
+                document.getElementById('base64-result').innerHTML = `
+                    <h3>Result:</h3>
+                    <p>${result}</p>
+                `;
+            } catch (e) {
+                document.getElementById('base64-result').innerHTML = `
+                    <h3>Error:</h3>
+                    <p>Invalid input for ${action === 'encode' ? 'encoding' : 'decoding'}.</p>
+                `;
+            }
+        });
+
+        // Basic Calculator
+        document.getElementById('calculate').addEventListener('click', () => {
+            const expression = document.getElementById('calc-expression').value;
+            
+            if (!expression) {
+                document.getElementById('calc-result').innerHTML = '<h3>Error:</h3><p>Please enter an expression.</p>';
+                return;
+            }
+            
+            try {
+                // Using Function constructor for safe evaluation
+                const result = Function(`"use strict"; return (${expression})`)();
+                
+                if (isNaN(result) || !isFinite(result)) {
+                    throw new Error('Invalid result');
+                }
+                
+                document.getElementById('calc-result').innerHTML = `
+                    <h3>Result:</h3>
+                    <p>${expression} = ${result}</p>
+                `;
+            } catch (e) {
+                document.getElementById('calc-result').innerHTML = `
+                    <h3>Error:</h3>
+                    <p>Invalid expression. Please check your input.</p>
+                `;
+            }
+        });
+
+        // Binary Converter
+        document.getElementById('convert-number').addEventListener('click', () => {
+            const conversionType = document.getElementById('conversion-type').value;
+            const input = document.getElementById('number-input').value.trim();
+            
+            if (!input) {
+                document.getElementById('number-result').innerHTML = '<h3>Error:</h3><p>Please enter a number to convert.</p>';
+                return;
+            }
+            
+            let result = '';
+            try {
+                switch(conversionType) {
+                    case 'decimal-to-binary':
+                        result = parseInt(input, 10).toString(2);
+                        break;
+                    case 'binary-to-decimal':
+                        result = parseInt(input, 2).toString(10);
+                        break;
+                    case 'decimal-to-hex':
+                        result = parseInt(input, 10).toString(16).toUpperCase();
+                        break;
+                    case 'hex-to-decimal':
+                        result = parseInt(input, 16).toString(10);
+                        break;
+                }
+                
+                document.getElementById('number-result').innerHTML = `
+                    <h3>Result:</h3>
+                    <p>${input} → ${result}</p>
+                `;
+            } catch (e) {
+                document.getElementById('number-result').innerHTML = `
+                    <h3>Error:</h3>
+                    <p>Invalid input for the selected conversion type.</p>
+                `;
+            }
+        });
+
+        // GitHub to JSDelivr Converter
+        document.getElementById('convert-github').addEventListener('click', () => {
+            const githubUrl = document.getElementById('github-url').value.trim();
+            
+            if (!githubUrl) {
+                document.getElementById('github-result').innerHTML = '<h3>Error:</h3><p>Please enter a GitHub URL.</p>';
+                return;
+            }
+            
+            // Basic pattern matching for GitHub URLs
+            const pattern = /https:\/\/github\.com\/([^\/]+)\/([^\/]+)\/blob\/([^\/]+)\/(.+)/;
+            const match = githubUrl.match(pattern);
+            
+            if (match) {
+                const [, user, repo, branch, file] = match;
+                const jsdelivrUrl = `https://cdn.jsdelivr.net/gh/${user}/${repo}@${branch}/${file}`;
+                
+                document.getElementById('github-result').innerHTML = `
+                    <h3>JSDelivr URL:</h3>
+                    <p><a href="${jsdelivrUrl}" target="_blank">${jsdelivrUrl}</a></p>
+                `;
+            } else {
+                document.getElementById('github-result').innerHTML = `
+                    <h3>Error:</h3>
+                    <p>Invalid GitHub URL format. Please use: https://github.com/user/repo/blob/branch/file</p>
+                `;
+            }
+        });
+
+        // Password Generator
+        document.getElementById('generate-password').addEventListener('click', () => {
+            const length = parseInt(document.getElementById('password-length').value);
+            const uppercase = document.getElementById('uppercase').checked;
+            const lowercase = document.getElementById('lowercase').checked;
+            const numbers = document.getElementById('numbers').checked;
+            const symbols = document.getElementById('symbols').checked;
+            
+            if (!uppercase && !lowercase && !numbers && !symbols) {
+                document.getElementById('password-result').innerHTML = '<h3>Error:</h3><p>Please select at least one character type.</p>';
+                return;
+            }
+            
+            let charset = '';
+            if (lowercase) charset += 'abcdefghijklmnopqrstuvwxyz';
+            if (uppercase) charset += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            if (numbers) charset += '0123456789';
+            if (symbols) charset += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+            
+            let password = '';
+            for (let i = 0; i < length; i++) {
+                password += charset.charAt(Math.floor(Math.random() * charset.length));
+            }
+            
+            document.getElementById('password-result').innerHTML = `
+                <h3>Generated Password:</h3>
+                <p style="font-family: monospace; font-size: 1.2rem; background: #f0f0f0; padding: 10px; border-radius: 4px;">${password}</p>
+                <p><small>Password strength: ${getPasswordStrength(password)}</small></p>
+            `;
+        });
+
+        // Password length display
+        document.getElementById('password-length').addEventListener('input', function() {
+            document.getElementById('length-value').textContent = this.value;
+        });
+
+        // Helper function to estimate password strength
+        function getPasswordStrength(password) {
+            let strength = 0;
+            if (password.length >= 8) strength++;
+            if (password.length >= 12) strength++;
+            if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+            if (/\d/.test(password)) strength++;
+            if (/[^a-zA-Z\d]/.test(password)) strength++;
+            
+            if (strength <= 2) return 'Weak';
+            if (strength <= 4) return 'Medium';
+            return 'Strong';
+        }
+
+        // Initialize with first tool visible
+        showTool('age-calculator');
+    </script>
+</body>
+</html>
